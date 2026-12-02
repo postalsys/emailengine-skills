@@ -15,7 +15,7 @@ EmailEngine is self-hosted software that keeps email accounts connected (IMAP/SM
 
 ## Fundamentals
 
-- **Authentication:** `Authorization: Bearer <token>` on every `/v1` request. Tokens are created in the admin UI (Access Tokens) or with `POST /v1/token`. A token can be limited to scopes, permissions, one account, IP addresses, a request rate, a send limit and reply-only sending; a refused request answers 403 naming what it lacked.
+- **Authentication:** `Authorization: Bearer <token>` on every `/v1` request. Tokens are created in the admin UI (Access Tokens) or with `POST /v1/tokens`. A token can be limited to scopes, permissions, one account, IP addresses, a request rate, a send limit and reply-only sending; a refused request answers 403 naming what it lacked.
 - **Accounts:** every mailbox has an account id chosen when it is registered. Paths look like `/v1/account/{account}/...`.
 - **Folders:** take paths from `GET /v1/account/{account}/mailboxes`. Special-use names such as `"\\Sent"` work, and `"\\All"` covers the whole account where the account has a whole-account view (see references/backends.md).
 - **Messages:** list with `GET /v1/account/{account}/messages?path=INBOX`, search with `POST /v1/account/{account}/search`, read one with `GET /v1/account/{account}/message/{message}`. Ids are opaque strings; never build them.
